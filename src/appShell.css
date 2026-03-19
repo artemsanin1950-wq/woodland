@@ -1,0 +1,206 @@
+:root {
+  --bg0: #0b1220;
+  --bg1: #0f1b34;
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.085);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --accent: #7c3aed;
+  --accent2: #22c55e;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.appRoot {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(1200px 700px at 20% -20%, rgba(124, 58, 237, 0.35), transparent 60%),
+    radial-gradient(900px 600px at 90% 0%, rgba(34, 197, 94, 0.2), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  color: var(--text);
+}
+
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 12, 22, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.appHeader__inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 14px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appHeader__logo {
+  height: 42px;
+  width: auto;
+  filter: drop-shadow(0 8px 18px rgba(124, 58, 237, 0.35));
+}
+
+.appHeader__title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.appHeader__subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.appHeader__name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.appHeader__user {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 14px 14px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.appHeader__user--muted {
+  color: var(--muted);
+}
+
+.appMain {
+  flex: 1;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 14px 88px; /* запас под bottom nav */
+}
+
+.cardGlass {
+  background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+}
+
+.btnAccent {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 1), rgba(34, 197, 94, 0.95));
+  border: 0;
+  color: #061018;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+.btnAccent:hover {
+  filter: brightness(1.05);
+  color: #061018;
+}
+
+.bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(10, 15, 28, 0.72);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 10px;
+  gap: 6px;
+}
+
+.bottomNav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 14px;
+  padding: 10px 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bottomNav__icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.bottomNav__label {
+  font-size: 12px;
+}
+
+.bottomNav__link.is-active {
+  background: rgba(124, 58, 237, 0.22);
+  color: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.25) !important;
+  border-color: rgba(124, 58, 237, 0.55) !important;
+}
+
+@media (max-width: 420px) {
+  .bottomNav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modalOverlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.modalOverlay__card {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 15, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  width: min(720px, 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  padding: 16px;
+}
+
+.modalOverlay__card--wide {
+  width: min(920px, 100%);
+}
+
+.btn-close-white {
+  filter: invert(1) brightness(2);
+}
+
